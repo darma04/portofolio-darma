@@ -1,0 +1,134 @@
+{# =========================================================================== #}
+{# ARTICLE_DETAIL.HTML - ARTICLE DETAIL PAGE                                   #}
+{# =========================================================================== #}
+{# Template untuk halaman detail artikel (halaman baca artikel lengkap)        #}
+{# View: article_detail() di core/views.py                                     #}
+{# URL: /articles/<slug>/ (contoh: /articles/cara-belajar-django/)             #}
+{#                                                                             #}
+{# Halaman ini menampilkan:                                                    #}
+{# - Featured image (gambar utama)                                             #}
+{# - Title (H1): Judul artikel                                                 #}
+{# - Created date: Tanggal publish                                             #}
+{# - Content: Isi artikel lengkap (HTML content dengan H2, H3, H4, list, dll)  #}
+{# - Related articles: Artikel terkait di bawah (maksimal 3)                   #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - article: Article model (artikel yang sedang dibaca)                       #}
+{# - related_articles: QuerySet dari Article model (artikel terkait)           #}
+{# =========================================================================== #}
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {# Page Title: Judul artikel sebagai title halaman                         #}
+    <title>{{article.title}} - Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="bg-black text-white font-sans">
+    {% include "sidebar.html" %}
+    <main class="lg:ml-20">
+        {# =================================================================== #}
+        {# ARTICLE CONTENT                                                     #}
+        {# =================================================================== #}
+        {# Article Container: Container untuk artikel lengkap                  #}
+        {# <article>: Semantic HTML tag untuk artikel                          #}
+        <article class="py-24 px-6 lg:px-16 bg-zinc-950">
+            <div class="max-w-4xl mx-auto">
+                {# =========================================================== #}
+                {# FEATURED IMAGE                                              #}
+                {# =========================================================== #}
+                {# Conditional: Tampilkan featured image jika ada             #}
+                {% if article.featured_image %}
+                <div class="mb-8">
+                    {# Featured Image: Gambar utama artikel                     #}
+                    {# {{article.featured_image.url}}: URL ke image file        #}
+                    {# rounded-sm: Border radius kecil                           #}
+                    <img src="{{article.featured_image.url}}" alt="{{article.title}}" class="w-full rounded-sm">
+                </div>
+                {% endif %}
+                
+                {# =========================================================== #}
+                {# ARTICLE HEADER                                               #}
+                {# =========================================================== #}
+                {# Title (H1): Judul artikel utama                             #}
+                {# text-4xl md:text-5xl: Responsive text size                  #}
+                {# {{article.title|safe}}: Title dari Article model            #}
+                <h1 class="text-4xl md:text-5xl font-bold font-mono mb-6">{{article.title|safe}}</h1>
+                
+                {# Created Date: Tanggal artikel dipublish                      #}
+                {# {{article.created|date:"F d, Y"}}: Format tanggal (contoh: "January 15, 2025") #}
+                <p class="text-gray-400 mb-8">
+                    Published on {{article.created|date:"F d, Y"}}
+                </p>
+                
+                {# =========================================================== #}
+                {# ARTICLE CONTENT                                              #}
+                {# =========================================================== #}
+                {# Content Container: Container untuk isi artikel               #}
+                {# prose: Tailwind typography plugin untuk styling HTML content #}
+                {# prose-invert: Invert colors untuk dark mode                  #}
+                {# max-w-none: Remove max-width restriction                    #}
+                {# Content berisi HTML dengan H2, H3, H4, list, dll            #}
+                <div class="prose prose-invert max-w-none">
+                    {# Article Content: Isi artikel lengkap (HTML)              #}
+                    {# {{article.content|safe}}: Content dari Article model    #}
+                    {# |safe: Django filter untuk render HTML tanpa escape      #}
+                    {# Content bisa berisi: H1, H2, H3, H4, paragraph, list, images, dll #}
+                    {{article.content|safe}}
+                </div>
+                
+                {# =========================================================== #}
+                {# RELATED ARTICLES SECTION                                    #}
+                {# =========================================================== #}
+                {# Conditional: Tampilkan artikel terkait jika ada              #}
+                {# {% if related_articles %}: Cek apakah ada artikel terkait   #}
+                {% if related_articles %}
+                <div class="mt-16 pt-8 border-t border-zinc-800">
+                    {# Section Title: "Artikel Terkait"                         #}
+                    <h2 class="text-2xl font-bold font-mono mb-6">Artikel Terkait</h2>
+                    
+                    {# Related Articles Grid: 3 kolom di desktop               #}
+                    {# md:grid-cols-3: Grid 3 kolom di desktop                  #}
+                    <div class="grid md:grid-cols-3 gap-6">
+                        {# Loop: Iterasi setiap artikel terkait                 #}
+                        {# {% for related in related_articles %}: Django template for loop #}
+                        {% for related in related_articles %}
+                        {# Related Article Card: Card untuk artikel terkait     #}
+                        {# Link ke halaman detail artikel terkait               #}
+                        {# {% url 'article_detail' related.slug %}: Generate URL ke detail artikel terkait #}
+                        <a href="{% url 'article_detail' related.slug %}" class="bg-black border border-zinc-800 rounded-sm overflow-hidden hover-card">
+                            {# Featured Image: Gambar artikel terkait (jika ada) #}
+                            {% if related.featured_image %}
+                            {# {{related.featured_image.url}}: URL ke image file #}
+                            {# h-40: Fixed height untuk konsistensi              #}
+                            {# object-cover: Crop image untuk fill container     #}
+                            <img src="{{related.featured_image.url}}" alt="{{related.title}}" class="w-full h-40 object-cover">
+                            {% endif %}
+                            
+                            {# Article Info: Title dan date                     #}
+                            <div class="p-4">
+                                {# Title: Judul artikel terkait                 #}
+                                {# {{related.title|safe}}: Title dari Article model #}
+                                <h3 class="font-bold mb-2">{{related.title|safe}}</h3>
+                                
+                                {# Created Date: Tanggal artikel dibuat          #}
+                                {# {{related.created|date:"M d, Y"}}: Format tanggal pendek (contoh: "Jan 15, 2025") #}
+                                <p class="text-sm text-gray-400">{{related.created|date:"M d, Y"}}</p>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </article>
+        {% include "footer.html" %}
+    </main>
+    <script src="{% static "script.js" %}"></script>
+</body>
+</html>

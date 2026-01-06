@@ -1,0 +1,110 @@
+{# =========================================================================== #}
+{# PROJECTS.HTML - PROJECTS SECTION                                            #}
+{# =========================================================================== #}
+{# Template untuk Projects Section (portfolio projects)                       #}
+{# Include di: index.html (conditional: {% if sections.projects %})           #}
+{#                                                                             #}
+{# Section ini menampilkan:                                                    #}
+{# - Grid of project cards                                                     #}
+{# - Setiap card berisi: image, title, description, skills, demo/source links #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - projects: QuerySet dari Project model (semua project aktif)              #}
+{#                                                                             #}
+{# id="projects": ID untuk anchor link dari sidebar navigation                 #}
+{# =========================================================================== #}
+
+{# Projects Section: Section dengan padding vertical besar                    #}
+{# id="projects": Anchor untuk navigation (sidebar link ke #projects)          #}
+<section id="projects" class="py-24 px-6 lg:px-16 bg-zinc-950">
+    {# Container: Max width untuk content, centered                             #}
+    <div class="max-w-6xl mx-auto">
+        {# Section Heading: "Projects"                                         #}
+        <h2 class="section-heading">Projects</h2>
+        
+        {# Projects Grid: 2 kolom di desktop, 1 kolom di mobile                #}
+        {# md:grid-cols-2: Grid 2 kolom di desktop                             #}
+        {# fade-in: Fade in animation dengan delay                              #}
+        <div class="grid md:grid-cols-2 gap-8 mt-12 fade-in" style="animation-delay: 0.3s;">
+            {# Loop: Iterasi setiap project dari QuerySet                       #}
+            {# {% for project in projects %}: Django template for loop          #}
+            {% for project in projects %}
+            {# Project Card: Card untuk setiap project                          #}
+            {# hover-card: Custom class untuk hover effect (dari style.css)    #}
+            {# group: Tailwind group untuk group-hover effect                    #}
+            <div class="bg-black border border-zinc-800 rounded-sm overflow-hidden hover-card group">
+                {# Project Image Container                                      #}
+                {# h-56 md:h-80 lg:h-80: Responsive height                      #}
+                {# relative: Untuk absolute positioning overlay                 #}
+                <div class="h-56 md:h-80 lg:h-80 bg-zinc-800 relative overflow-hidden">
+                    {# Conditional: Tampilkan image jika ada, jika tidak tampilkan placeholder #}
+                    {% if project.image %}
+                        {# Project Image: Screenshot project                     #}
+                        {# {{project.image.url}}: URL ke image file              #}
+                        {# loading="lazy": Lazy loading untuk performance        #}
+                        <img src="{{project.image.url}}" loading="lazy" alt="{{project.title}}" class="w-full">
+                    {% else %}
+                        {# Placeholder: Image icon jika tidak ada image         #}
+                        <div class="w-full h-full flex items-center justify-center">
+                            {# Image icon SVG: Placeholder icon                 #}
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 lg:h-32 lg:w-32 text-gray-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                            </svg>
+                        </div>
+                    {% endif %}
+                    
+                    {# Hover Overlay: Overlay dengan buttons saat hover         #}
+                    {# hidden group-hover:flex: Hidden by default, tampil saat hover #}
+                    <div
+                        class="absolute inset-0 hidden group-hover:flex transition-all items-center justify-center"
+                        style="transition-delay: 0.3s;">
+                        {# Backdrop: Blur background overlay                    #}
+                        {# backdrop-blur-sm: Backdrop blur effect               #}
+                        {# bg-black/70: Black background dengan opacity 70%     #}
+                        <div class="backdrop-blur-sm bg-black/70 absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="transition-delay: 0.3s;"></div>
+                        
+                        {# Action Buttons: Demo & Source links                  #}
+                        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4 z-10">
+                            {# Demo Link: Link ke live demo                      #}
+                            {# {{project.demo_url}}: URL demo dari Project model #}
+                            {# target="_blank": Buka di tab baru                 #}
+                            <a href="{{project.demo_url}}" target="_blank"
+                                class="bg-white text-black py-2 px-4 rounded-sm text-sm font-medium">See Demo</a>
+                            
+                            {# Source Link: Link ke source code (GitHub)         #}
+                            {# {{project.source_url}}: URL source dari Project model #}
+                            <a href="{{project.source_url}}" target="_blank"
+                                class="bg-transparent border border-white text-gray-100 py-2 px-4 rounded-sm text-sm font-medium">View</a>
+                        </div>
+                    </div>
+                </div>
+                
+                {# Project Info: Title, description, skills                     #}
+                <div class="p-6">
+                    {# Project Title                                            #}
+                    {# {{project.title|safe}}: Title dari Project model         #}
+                    <h3 class="text-xl font-bold mb-2 font-mono">{{project.title|safe}}</h3>
+                    
+                    {# Project Description                                      #}
+                    {# {{project.description|safe}}: Description dari Project model #}
+                    <p class="text-gray-400 mb-4">{{project.description|safe}}</p>
+                    
+                    {# Skills Tags: List skill yang digunakan di project        #}
+                    {# project.skill.all: Many-to-Many relationship ke Skill model #}
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        {# Loop: Iterasi setiap skill                           #}
+                        {% for skill in project.skill.all %}
+                            {# Skill Tag: Badge untuk skill                      #}
+                            {# tech-tag: Custom class untuk skill badge (dari style.css) #}
+                            <span class="tech-tag">{{skill.title}}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {# End for loop                                                     #}
+            {% endfor %}
+        </div>
+    </div>
+</section>

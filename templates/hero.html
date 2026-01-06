@@ -1,0 +1,64 @@
+{# =========================================================================== #}
+{# HERO.HTML - HERO SECTION                                                   #}
+{# =========================================================================== #}
+{# Template untuk Hero Section (bagian atas halaman utama)                    #}
+{# Include di: index.html                                                     #}
+{#                                                                             #}
+{# Section ini menampilkan:                                                    #}
+{# - Greeting (contoh: "Hello I'm")                                            #}
+{# - Full Name                                                                 #}
+{# - Title/Position (contoh: "Full Stack Developer")                          #}
+{# - Bio/Description                                                           #}
+{# - Call-to-action buttons (View Projects, Get In Touch)                      #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - hero: Hero model (greeting, full_name, title, bio)                       #}
+{#                                                                             #}
+{# id="home": ID untuk anchor link dari sidebar navigation                     #}
+{# =========================================================================== #}
+
+{# Hero Section: Full height section dengan background dark                    #}
+{# min-h-screen: Minimum height full screen                                    #}
+{# id="home": Anchor untuk navigation (sidebar link ke #home)                 #}
+<section id="home" class="min-h-screen flex items-center bg-zinc-950 px-6 lg:px-16">
+    {# Container: Max width untuk content, centered                             #}
+    <div class="max-w-4xl w-full mx-auto">
+        {# Content wrapper dengan spacing dan fade-up animation                 #}
+        {# fade-up: Custom animation class (dari style.css)                     #}
+        <div class="space-y-4 fade-up">
+            {# Name & Title Section                                             #}
+            <div>
+                {# Greeting: Text kecil di atas nama                            #}
+                {# {{hero.greeting|safe}}: Greeting dari Hero model            #}
+                {# |safe: Django filter untuk render HTML tanpa escape          #}
+                <span class="text-base sm:text-lg md:text-xl font-mono text-gray-400">{{hero.greeting|safe}}</span>
+                
+                {# Full Name: Heading utama (H1)                                #}
+                {# Responsive text size: 4xl (mobile) -> 7xl (desktop)        #}
+                {# font-mono: Monospace font (Space Mono)                      #}
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold font-mono leading-tight mt-2">{{hero.full_name|safe}}</h1>
+                
+                {# Title/Position: Subheading (H2)                             #}
+                {# Text color gray untuk kontras                                #}
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-mono leading-tight text-gray-400 mt-2">{{hero.title|safe}}</h2>
+            </div>
+            
+            {# Bio/Description: Paragraf deskripsi                              #}
+            {# max-w-xl: Max width untuk readability                            #}
+            <p class="text-base sm:text-lg md:text-xl text-gray-400 max-w-xl">
+                {{hero.bio|safe}}</p>
+            
+            {# Call-to-Action Buttons                                           #}
+            {# flex flex-wrap: Flexbox dengan wrap untuk responsive             #}
+            <div class="flex flex-wrap gap-4 pt-6">
+                {# View Projects Button: Link ke #projects section              #}
+                {# class="btn-primary": Primary button styling (dari style.css) #}
+                <a href="#projects" class="btn-primary">View Projects</a>
+                
+                {# Get In Touch Button: Link ke #contact section                #}
+                {# class="btn-secondary": Secondary button styling              #}
+                <a href="#contact" class="btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </div>
+</section>

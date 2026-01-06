@@ -1,0 +1,91 @@
+{# =========================================================================== #}
+{# PROCESS.HTML - PROCESS SECTION                                             #}
+{# =========================================================================== #}
+{# Template untuk Process Section (cara kerja/proses)                         #}
+{# Include di: index.html (conditional: {% if sections.process %})            #}
+{#                                                                             #}
+{# Section ini menampilkan:                                                    #}
+{# - Deskripsi proses                                                          #}
+{# - Visual placeholder (sticky di desktop)                                   #}
+{# - Timeline steps (langkah-langkah proses)                                  #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - process: Process model (description, steps)                             #}
+{#                                                                             #}
+{# id="process": ID untuk anchor link dari sidebar navigation                  #}
+{# =========================================================================== #}
+
+{# Process Section: Section dengan padding vertical besar                     #}
+{# id="process": Anchor untuk navigation (sidebar link ke #process)           #}
+<section id="process" class="py-24 px-6 lg:px-16 bg-zinc-950">
+    {# Container: Max width untuk content, centered                             #}
+    <div class="max-w-6xl mx-auto">
+        {# Section Heading: "My Process"                                        #}
+        <h2 class="section-heading">My Process</h2>
+        
+        {# Process Description: Deskripsi singkat tentang proses                #}
+        {# {{process.description}}: Description dari Process model              #}
+        <p class="text-gray-400 max-w-2xl mt-6 mb-12">{{process.description}}</p>
+
+        {# Content Grid: 2 kolom layout (visual + timeline)                    #}
+        {# md:grid-cols-12: Grid 12 kolom di desktop                            #}
+        <div class="grid md:grid-cols-12 gap-12">
+            {# Visual Column: Kolom untuk visual placeholder                    #}
+            {# md:col-span-5: 5 kolom dari 12 (41.67% width)                   #}
+            <div class="md:col-span-5 mb-8 md:mb-0">
+                {# Sticky Container: Sticky positioning di desktop             #}
+                {# sticky top-32: Sticky dengan offset dari top                 #}
+                {# hidden md:block: Hidden di mobile, tampil di desktop        #}
+                <div class="sticky top-32 hidden md:block">
+                    {# Visual Placeholder: Placeholder untuk visual content     #}
+                    {# aspect-video: Maintain 16:9 aspect ratio                #}
+                    <div class="aspect-video w-full bg-black border border-zinc-800 rounded-sm overflow-hidden">
+                        {# Gradient Background: Gradient background dengan icon  #}
+                        {# bg-gradient-to-br: Gradient dari top-left ke bottom-right #}
+                        <div
+                            class="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-900 to-black">
+                            {# Lightbulb Icon: Placeholder icon                 #}
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Timeline Column: Kolom untuk timeline steps                      #}
+            {# md:col-span-7: 7 kolom dari 12 (58.33% width)                   #}
+            <div class="md:col-span-7">
+                {# Timeline Container: Container untuk timeline                 #}
+                {# timeline-container: Custom class untuk timeline styling      #}
+                <div class="timeline-container">
+                    {# Loop: Iterasi setiap step dalam process                 #}
+                    {# process.steps.all: Reverse ForeignKey relationship       #}
+                    {# Process -> Step (one-to-many, related_name='steps')     #}
+                    {% for step in process.steps.all %}
+                    {# Timeline Item: Item untuk setiap step                    #}
+                    {# timeline-item: Custom class untuk item styling            #}
+                    {# --item-index: CSS custom property untuk animation delay #}
+                    <div class="timeline-item" style="--item-index: 1;">
+                        {# Step Number & Title                                  #}
+                        {# {{forloop.counter}}: Django template variable (1, 2, 3, ...) #}
+                        {# {{step.title}}: Title dari Step model                #}
+                        <h3 class="text-xl font-mono font-bold mb-3">{{forloop.counter}}. {{step.title}}</h3>
+                        
+                        {# Step Description                                     #}
+                        {# {{step.description|safe}}: Description dari Step model #}
+                        {# |safe: Django filter untuk render HTML tanpa escape #}
+                        {# ml-6: Margin left untuk indent                       #}
+                        <p class="text-gray-300 mb-6 ml-6">
+                            {{step.description|safe}}
+                        </p>
+                    </div>
+                    {# End for loop                                             #}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

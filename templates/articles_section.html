@@ -1,0 +1,94 @@
+{# =========================================================================== #}
+{# ARTICLES_SECTION.HTML - ARTICLES SECTION (Homepage)                        #}
+{# =========================================================================== #}
+{# Template untuk Articles Section di homepage (untuk di-include)              #}
+{# Include di: index.html (conditional: {% if sections.articles %})            #}
+{#                                                                             #}
+{# Section ini menampilkan:                                                    #}
+{# - Grid artikel dalam bentuk card (mirip projects)                           #}
+{# - Setiap card berisi: featured image, title (H1), excerpt (paragraph),       #}
+{#   created date, dan button "Baca Selengkapnya"                              #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - articles: QuerySet dari Article model (6 artikel terbaru dari index view) #}
+{#                                                                             #}
+{# id="articles": ID untuk anchor link dari sidebar navigation                  #}
+{# =========================================================================== #}
+
+{# Articles Section: Section dengan padding vertical besar                     #}
+{# id="articles": Anchor untuk navigation (sidebar link ke #articles)          #}
+<section id="articles" class="py-24 px-6 lg:px-16 bg-black">
+    <div class="max-w-6xl mx-auto">
+        {# Section Heading: "Articles"                                         #}
+        <h2 class="section-heading">Articles</h2>
+        
+        {# Articles Grid: 2 kolom di desktop, 1 kolom di mobile                #}
+        {# md:grid-cols-2: Grid 2 kolom di desktop                             #}
+        {# fade-in: Fade in animation dengan delay                              #}
+        <div class="grid md:grid-cols-2 gap-8 mt-12 fade-in" style="animation-delay: 0.3s;">
+            {# Loop: Iterasi setiap artikel dari QuerySet                       #}
+            {# {% for article in articles %}: Django template for loop          #}
+            {% for article in articles %}
+            {# Article Card: Card untuk setiap artikel                         #}
+            {# hover-card: Custom class untuk hover effect (dari style.css)    #}
+            {# group: Tailwind group untuk group-hover effect                    #}
+            <div class="bg-black border border-zinc-800 rounded-sm overflow-hidden hover-card group">
+                {# =========================================================== #}
+                {# FEATURED IMAGE                                              #}
+                {# =========================================================== #}
+                {# Featured Image Container                                    #}
+                {# h-56 md:h-80 lg:h-80: Responsive height                      #}
+                <div class="h-56 md:h-80 lg:h-80 bg-zinc-800 relative overflow-hidden">
+                    {# Conditional: Tampilkan image jika ada, jika tidak tampilkan placeholder #}
+                    {% if article.featured_image %}
+                        {# Featured Image: Gambar utama artikel                 #}
+                        {# {{article.featured_image.url}}: URL ke image file    #}
+                        {# loading="lazy": Lazy loading untuk performance        #}
+                        {# object-cover: Crop image untuk fill container         #}
+                        <img src="{{article.featured_image.url}}" loading="lazy" alt="{{article.title}}" class="w-full h-full object-cover">
+                    {% else %}
+                        {# Placeholder: Document icon jika tidak ada image       #}
+                        <div class="w-full h-full flex items-center justify-center">
+                            {# Document icon SVG: Placeholder icon              #}
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                {# =========================================================== #}
+                {# ARTICLE INFO                                                #}
+                {# =========================================================== #}
+                {# Article Info: Title, excerpt, date, button                 #}
+                <div class="p-6">
+                    {# Title (H1): Judul artikel                              #}
+                    {# {{article.title|safe}}: Title dari Article model        #}
+                    {# |safe: Django filter untuk render HTML tanpa escape      #}
+                    <h1 class="text-xl font-bold mb-2 font-mono">{{article.title|safe}}</h1>
+                    
+                    {# Excerpt (Paragraph): Ringkasan artikel                 #}
+                    {# {{article.excerpt|safe|truncatewords:30}}: Excerpt dari Article model #}
+                    {# |truncatewords:30: Potong menjadi 30 kata              #}
+                    <p class="text-gray-400 mb-4">{{article.excerpt|safe|truncatewords:30}}</p>
+                    
+                    {# Created Date: Tanggal artikel dibuat                    #}
+                    {# {{article.created|date:"F d, Y"}}: Format tanggal (contoh: "January 15, 2025") #}
+                    <p class="text-sm text-gray-500 mb-4">
+                        {{article.created|date:"F d, Y"}}
+                    </p>
+                    
+                    {# Read More Button: Link ke halaman detail artikel         #}
+                    {# {% url 'article_detail' article.slug %}: Generate URL ke detail artikel #}
+                    {# article.slug: Slug artikel (contoh: "cara-belajar-django") #}
+                    <a href="{% url 'article_detail' article.slug %}" class="btn-primary inline-block">
+                        Baca Selengkapnya
+                    </a>
+                </div>
+            </div>
+            {# End for loop                                                     #}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

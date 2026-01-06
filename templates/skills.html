@@ -1,0 +1,68 @@
+{# =========================================================================== #}
+{# SKILLS.HTML - SKILLS SECTION                                                #}
+{# =========================================================================== #}
+{# Template untuk Skills Section (technical skills)                           #}
+{# Include di: index.html (conditional: {% if sections.skills %})             #}
+{#                                                                             #}
+{# Section ini menampilkan:                                                    #}
+{# - Skills dikelompokkan berdasarkan SkillGroup                               #}
+{# - Setiap group menampilkan list skill dengan icon                           #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - skillgroups: QuerySet dari SkillGroup model (semua group aktif)          #}
+{#                                                                             #}
+{# id="skills": ID untuk anchor link dari sidebar navigation                   #}
+{# =========================================================================== #}
+
+{# Skills Section: Section dengan padding vertical besar                       #}
+{# id="skills": Anchor untuk navigation (sidebar link ke #skills)              #}
+<section id="skills" class="py-24 px-6 lg:px-16 bg-black">
+    {# Container: Max width untuk content, centered                             #}
+    <div class="max-w-6xl mx-auto">
+        {# Section Heading: "Technical Skills"                                 #}
+        <h2 class="section-heading">Technical Skills</h2>
+        
+        {# Skills Content: Container untuk skills grid                          #}
+        {# fade-in: Fade in animation dengan delay                              #}
+        <div class="mt-12 fade-in" style="animation-delay: 0.3s;">
+            {# Skills Grid: Grid layout untuk skill categories                   #}
+            {# skills-grid: Custom class untuk grid layout (dari style.css)    #}
+            <div class="skills-grid">
+                {# Loop: Iterasi setiap skill group                            #}
+                {# {% for group in skillgroups %}: Django template for loop     #}
+                {% for group in skillgroups %}
+                {# Skill Category: Container untuk setiap group                 #}
+                {# skill-category: Custom class untuk category styling          #}
+                <div class="skill-category">
+                    {# Group Title: Nama kategori (contoh: "Frontend", "Backend") #}
+                    {# {{group.title|default:"Untitled"}}: Title dari SkillGroup model #}
+                    {# |default:"Untitled": Default value jika title kosong    #}
+                    <h3 class="font-mono">{{group.title|default:"Untitled"}} </h3>
+                    
+                    {# Skills List: List skill dalam group                       #}
+                    {# skill-list: Custom class untuk list styling              #}
+                    <ul class="skill-list">
+                        {# Loop: Iterasi setiap skill dalam group               #}
+                        {# group.skill_set.all: Reverse ForeignKey relationship #}
+                        {# SkillGroup -> Skill (one-to-many)                    #}
+                        {% for skill in group.skill_set.all %}
+                        <li>
+                            {# Skill Icon: SVG icon untuk skill                 #}
+                            {# skill-icon-placeholder: Custom class untuk icon container #}
+                            {# {{skill.icon|safe}}: SVG icon dari Skill model   #}
+                            {# |safe: Django filter untuk render HTML tanpa escape #}
+                            <div class="skill-icon-placeholder">{{skill.icon|safe}} </div>
+                            
+                            {# Skill Title: Nama skill                          #}
+                            {# {{skill.title}}: Title dari Skill model          #}
+                            <span class="text-sm text-white">{{skill.title}}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {# End for loop                                                 #}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>

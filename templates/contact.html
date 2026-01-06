@@ -1,0 +1,152 @@
+{# =========================================================================== #}
+{# CONTACT.HTML - CONTACT SECTION                                              #}
+{# =========================================================================== #}
+{# Template untuk Contact Section (get in touch & contact form)                #}
+{# Include di: index.html (conditional: {% if sections.get_in_touch %})      #}
+{#                                                                             #}
+{# Section ini menampilkan:                                                    #}
+{# - Contact information (email, phone, location, dll)                        #}
+{# - Social media links                                                        #}
+{# - Contact form (Send Message)                                               #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - get_in_touch: GetInTouch model (title, description, info_items, social_links) #}
+{#                                                                             #}
+{# Form submission:                                                            #}
+{# - action="{% url 'index' %}": Submit ke index() view                        #}
+{# - method="POST": POST request                                               #}
+{# - Data akan disimpan ke Message model di views.py                           #}
+{#                                                                             #}
+{# id="contact": ID untuk anchor link dari sidebar navigation                  #}
+{# =========================================================================== #}
+
+{# Contact Section: Section dengan padding vertical besar                      #}
+{# id="contact": Anchor untuk navigation (sidebar link ke #contact)           #}
+<section id="contact" class="py-24 px-6 lg:px-16 bg-zinc-950">
+    {# Container: Max width untuk content, centered                             #}
+    <div class="max-w-6xl mx-auto">
+        {# Section Heading: "Get in Touch"                                      #}
+        <h2 class="section-heading">Get in Touch</h2>
+        
+        {# Content Grid: 2 kolom layout (info + form)                           #}
+        {# grid-cols-1 md:grid-cols-2: 1 kolom di mobile, 2 kolom di desktop  #}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mt-12">
+            {# ================================================================= #}
+            {# CONTACT INFORMATION COLUMN                                        #}
+            {# ================================================================= #}
+            <div>
+                {# Section Title                                                #}
+                {# {{get_in_touch.title}}: Title dari GetInTouch model          #}
+                <h3 class="text-2xl font-mono mb-6">{{get_in_touch.title}}</h3>
+                
+                {# Section Description                                          #}
+                {# {{get_in_touch.description}}: Description dari GetInTouch model #}
+                <p class="text-gray-400 mb-8">{{get_in_touch.description}}</p>
+                
+                {# Contact Info Items                                           #}
+                <div class="space-y-6">
+                    {# Loop: Iterasi setiap info item                          #}
+                    {# get_in_touch.info_items.all: Reverse ForeignKey relationship #}
+                    {# GetInTouch -> InfoItem (one-to-many, related_name='info_items') #}
+                    {% for info_item in get_in_touch.info_items.all %}
+                    {# Info Item: Container untuk setiap info (email, phone, dll) #}
+                    <div class="flex items-center">
+                        {# Icon Container                                       #}
+                        <div class="w-12 h-12 border border-zinc-500 rounded-sm flex items-center justify-center mr-4">
+                            {# Icon SVG                                          #}
+                            {# {{info_item.icon|safe}}: SVG icon dari InfoItem model #}
+                            <span class="w-6 h-6 fill-none stroke-1 stroke-zinc-500">{{info_item.icon|safe}}</span>
+                        </div>
+                        
+                        {# Info Content                                         #}
+                        <div>
+                            {# Info Key: Label (contoh: "Email", "Phone")      #}
+                            {# {{info_item.key}}: Key dari InfoItem model       #}
+                            <p class="text-sm text-gray-400">{{info_item.key}}</p>
+                            
+                            {# Info Value: Value dengan link                     #}
+                            {# {{info_item.value}}: Value dari InfoItem model   #}
+                            {# {{info_item.link}}: Link URL dari InfoItem model #}
+                            {# target="_blank": Buka di tab baru                #}
+                            <a href="{{info_item.link}}" target="_blank"
+                                class="hover:text-gray-500 transition-colors">{{info_item.value}}</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    {# Social Media Links Section                               #}
+                    <div class="pt-8">
+                        {# Section Title                                        #}
+                        <h4 class="text-lg font-mono mb-4">Find me on</h4>
+                        
+                        {# Social Links Container                                #}
+                        <div class="flex space-x-4">
+                            {# Loop: Iterasi setiap social link                 #}
+                            {# get_in_touch.social_links.all: Reverse ForeignKey relationship #}
+                            {# GetInTouch -> SocialLink (one-to-many, related_name='social_links') #}
+                            {% for link in get_in_touch.social_links.all %}
+                            {# Social Link: Link ke social media                #}
+                            {# social-icon: Custom class untuk icon styling     #}
+                            {# {{link.link}}: Link URL dari SocialLink model    #}
+                            {# {{link.title}}: Title dari SocialLink model      #}
+                            {# area-label: Accessibility label                  #}
+                            <a href="{{link.link}}" area-label="{{link.title}}" class="social-icon" target="_blank">
+                                {# Social Icon SVG                               #}
+                                {# {{link.icon|safe}}: SVG icon dari SocialLink model #}
+                                <span class="w-6 h-6">{{link.icon|safe}}</span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# ================================================================= #}
+            {# CONTACT FORM COLUMN                                               #}
+            {# ================================================================= #}
+            <div>
+                {# Contact Form: Form untuk mengirim pesan                      #}
+                {# action="{% url 'index' %}": Submit ke index() view           #}
+                {# method="POST": POST request (untuk submit data)              #}
+                <form action="{% url 'index' %}" method="POST"
+                    class="bg-black border border-zinc-800 rounded-sm py-8 px-6 lg:px-8">
+                    {# CSRF Token: Wajib untuk semua form POST (security)       #}
+                    {% csrf_token %}
+                    
+                    {# Form Title                                               #}
+                    <h3 class="text-2xl font-mono mb-6">Send Message</h3>
+                    
+                    {# Form Fields                                              #}
+                    <div class="space-y-6">
+                        {# Name Field                                           #}
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-2">Name</label>
+                            {# Input: name="name" akan diambil di views.py dengan request.POST.get('name') #}
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Your name">
+                        </div>
+                        
+                        {# Email Field                                          #}
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                            {# Input: name="email" akan diambil di views.py dengan request.POST.get('email') #}
+                            <input type="email" id="email" name="email" class="form-input" placeholder="Your email">
+                        </div>
+                        
+                        {# Message Field                                        #}
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            {# Textarea: name="message" akan diambil di views.py dengan request.POST.get('message') #}
+                            <textarea id="message" name="message" rows="5" class="form-input"
+                                placeholder="Your message"></textarea>
+                        </div>
+                        
+                        {# Submit Button                                         #}
+                        {# type="submit": Submit form                           #}
+                        {# btn-primary: Primary button styling                  #}
+                        <button type="submit" class="btn-primary w-full">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

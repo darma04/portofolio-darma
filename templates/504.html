@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    Halaman error 504 kustom.
+    - Dipanggil oleh: handler504 -> core.views.error_504 (lihat portfolio/urls.py).
+    - Bisa juga dipicu oleh: core.middleware.CustomErrorPageMiddleware jika response.status_code == 504.
+    - Kapan muncul: permintaan ke upstream/gateway melebihi batas waktu (timeout).
+    - Tujuan: memberi pesan ramah dan pilihan kembali ke beranda saat timeout terjadi.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waktu Tunggu Habis (504)</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .card { text-align: center; padding: 32px; max-width: 520px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+        h1 { font-size: 44px; margin: 0 0 12px; letter-spacing: 2px; }
+        p { margin: 8px 0 20px; line-height: 1.6; color: #cbd5e1; }
+        a { display: inline-block; padding: 12px 20px; border-radius: 10px; background: #a855f7; color: #0f172a; font-weight: bold; text-decoration: none; }
+        a:hover { background: #9333ea; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Pesan ramah ketika permintaan melewati batas waktu -->
+        <h1>504</h1>
+        <p>Permintaan membutuhkan waktu terlalu lama sehingga dihentikan. Silakan coba lagi atau refresh halaman.</p>
+        <!-- Tautan kembali ke beranda untuk navigasi cepat -->
+        <a href="{% url 'index' %}">Kembali ke Beranda</a>
+    </div>
+</body>
+</html>
+

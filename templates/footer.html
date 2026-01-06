@@ -1,0 +1,37 @@
+{# =========================================================================== #}
+{# FOOTER.HTML - FOOTER SECTION                                                #}
+{# =========================================================================== #}
+{# Template untuk Footer Section (footer di bawah halaman)                     #}
+{# Include di: index.html                                                      #}
+{#                                                                             #}
+{# Footer berisi:                                                              #}
+{# - Copyright text                                                            #}
+{# - Link "Back to top" untuk scroll ke atas                                   #}
+{#                                                                             #}
+{# Tidak ada data dari context (static content)                                #}
+{# =========================================================================== #}
+
+{# Footer: Footer section dengan border top                                   #}
+{# py-10: Padding vertical                                                    #}
+{# border-t: Border top untuk separator                                        #}
+<footer class="py-10 px-6 lg:px-16 bg-black border-t border-zinc-800">
+    {# Container: Flex layout untuk responsive                                 #}
+    {# flex-col md:flex-row: Column di mobile, row di desktop                  #}
+    {# justify-between: Space between items                                     #}
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+        {# Copyright Section                                                   #}
+        <div class="mb-4 md:mb-0">
+            {# Copyright Text: Hardcoded copyright notice                      #}
+            {# &copy;: HTML entity untuk copyright symbol (©)                 #}
+            <p class="text-gray-400 text-sm">&copy; 2025 Darma Gunawan.</p>
+        </div>
+        
+        {# Back to Top Link                                                    #}
+        <div>
+            {# Link: Scroll ke section #home (hero section)                   #}
+            {# href="#home": Anchor link ke section dengan id="home"            #}
+            {# Smooth scroll akan di-handle oleh JavaScript (script.js)         #}
+            <a href="#home" class="text-gray-400 hover:text-gray-600 transition-colors">Back to top</a>
+        </div>
+    </div>
+</footer>

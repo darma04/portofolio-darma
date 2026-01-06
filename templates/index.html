@@ -1,0 +1,140 @@
+{# =========================================================================== #}
+{# INDEX.HTML - MAIN TEMPLATE                                                 #}
+{# =========================================================================== #}
+{# Template utama untuk halaman portfolio (homepage)                          #}
+{# View: index() di core/views.py                                             #}
+{# URL: / (root)                                                              #}
+{#                                                                             #}
+{# Template ini adalah base template yang meng-include semua section:         #}
+{# - sidebar.html: Navigation sidebar di kiri                                #}
+{# - hero.html: Hero section (bagian atas)                                    #}
+{# - about.html: About section (jika sections.about_me = True)               #}
+{# - projects.html: Projects section (jika sections.projects = True)          #}
+{# - skills.html: Skills section (jika sections.skills = True)               #}
+{# - process.html: Process section (jika sections.process = True)             #}
+{# - contact.html: Contact section (jika sections.get_in_touch = True)       #}
+{# - footer.html: Footer section                                             #}
+{# =========================================================================== #}
+
+{# Load static files (CSS, JS, images)                                        #}
+{# {% load static %}: Django template tag untuk load static files             #}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {# ======================================================================= #}
+    {# META TAGS & SEO                                                         #}
+    {# ======================================================================= #}
+    
+    {# Character encoding: UTF-8 untuk support semua karakter                  #}
+    <meta charset="UTF-8">
+    
+    {# Viewport: Responsive design untuk mobile                               #}
+    {# maximum-scale=1.0, user-scalable=no: Mencegah zoom di mobile          #}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    {# Title: Judul halaman (dari database: MetaData.title)                  #}
+    {# {{metadata.title}}: Django template variable dari context di views.py  #}
+    <title>{{metadata.title}}</title>
+    
+    {# Meta Description: Deskripsi untuk SEO (dari database: MetaData.description) #}
+    <meta name="description" content="{{metadata.description}}">
+    
+    {# Meta Keywords: Keywords untuk SEO (dari database: MetaData.keywords)   #}
+    <meta name="keywords" content="{{metadata.keywords}}">
+    
+    {# Meta Author: Author website (dari database: Hero.full_name)            #}
+    <meta name="author" content="{{hero.full_name}}">
+    
+    {# Meta Robots: Instruksi untuk search engine (index, follow = boleh di-index) #}
+    <meta name="robots" content="index, follow">
+    
+    {# Favicon: Icon di browser tab                                           #}
+    {# Menggunakan placeholder dengan logo character dari database             #}
+    <link rel="shortcut icon" href="https://placehold.co/32/black/fafafa/?text={{metadata.logo_charecter}}" type="image/x-icon">
+    
+    {# ======================================================================= #}
+    {# FONTS & STYLESHEETS                                                     #}
+    {# ======================================================================= #}
+    
+    {# Preconnect: Optimasi loading Google Fonts                              #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    {# Google Fonts: Inter & Space Mono                                       #}
+    {# Inter: Font untuk body text                                            #}
+    {# Space Mono: Font untuk headings (monospace)                            #}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    {# Tailwind CSS: Framework CSS via CDN                                   #}
+    {# Digunakan untuk styling (utility classes)                              #}
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    {# Custom CSS: File style.css dari folder static/                        #}
+    {# {% static "style.css" %}: Generate URL ke static/style.css             #}
+    <link rel="stylesheet" href="{% static "style.css" %}">
+</head>
+<body class="bg-black text-white font-sans">
+    {# ======================================================================= #}
+    {# SIDEBAR NAVIGATION                                                      #}
+    {# ======================================================================= #}
+    {# Include sidebar.html: Navigation sidebar di kiri                       #}
+    {# {% include %}: Django template tag untuk include template lain        #}
+    {# Sidebar berisi: logo, navigation menu, login/logout button, theme toggle #}
+    {% include "sidebar.html" %}
+    
+    {# ======================================================================= #}
+    {# MAIN CONTENT                                                            #}
+    {# ======================================================================= #}
+    {# Main content area dengan margin kiri untuk sidebar (lg:ml-20)         #}
+    <main class="lg:ml-20">
+        {# Hero Section: Bagian atas halaman (greeting, name, title, bio)     #}
+        {# Data dari: Hero model (hero variable dari context)                #}
+        {% include "hero.html" %}
+        
+        {# About Section: Tentang saya                                        #}
+        {# {% if sections.about_me %}: Conditional rendering                 #}
+        {# Hanya tampil jika sections.about_me = True (dari Sections model) #}
+        {# Data dari: About model (about variable dari context)             #}
+        {% if sections.about_me %}{% include "about.html" %}{% endif %}
+        
+        {# Projects Section: Portfolio projects                               #}
+        {# Hanya tampil jika sections.projects = True                          #}
+        {# Data dari: Project model (projects variable dari context)          #}
+        {% if sections.projects %}{% include "projects.html" %}{% endif %}
+        
+        {# Articles Section: Blog articles                                     #}
+        {# Hanya tampil jika sections.articles = True                          #}
+        {# Data dari: Article model (articles variable dari context, 6 terbaru) #}
+        {# Template articles_section.html akan menampilkan artikel dalam bentuk card #}
+        {% if sections.articles %}{% include "articles_section.html" %}{% endif %}
+        
+        {# Skills Section: Technical skills                                   #}
+        {# Hanya tampil jika sections.skills = True                           #}
+        {# Data dari: SkillGroup & Skill models (skillgroups variable)        #}
+        {% if sections.skills %}{% include "skills.html" %}{% endif %}
+        
+        {# Process Section: Cara kerja/proses                                 #}
+        {# Hanya tampil jika sections.process = True                          #}
+        {# Data dari: Process & Step models (process variable)                #}
+        {% if sections.process %}{% include "process.html" %}{% endif %}
+        
+        {# Contact Section: Get in touch & contact form                        #}
+        {# Hanya tampil jika sections.get_in_touch = True                     #}
+        {# Data dari: GetInTouch, InfoItem, SocialLink models                 #}
+        {# Form "Send Message" akan submit ke index() view (POST request)     #}
+        {% if sections.get_in_touch %}{% include "contact.html" %}{% endif %}
+        
+        {# Footer Section: Footer di bawah halaman                             #}
+        {% include "footer.html" %}
+    </main>
+    
+    {# ======================================================================= #}
+    {# JAVASCRIPT                                                              #}
+    {# ======================================================================= #}
+    {# Custom JavaScript: File script.js dari folder static/                 #}
+    {# Berisi: smooth scroll, active navigation, theme toggle, dll            #}
+    <script src="{% static "script.js" %}"></script>
+</body>
+</html>

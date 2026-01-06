@@ -1,0 +1,120 @@
+{# =========================================================================== #}
+{# REGISTER TEMPLATE                                                           #}
+{# =========================================================================== #}
+{# Template untuk halaman registrasi/daftar akun baru                        #}
+{# View: register() di core/views.py                                           #}
+{# URL: /register/                                                             #}
+{# =========================================================================== #}
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar - Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="bg-black text-white font-sans min-h-screen flex items-center justify-center">
+
+    <div class="w-full max-w-md px-6">
+        {# Form registrasi                                                     #}
+        <form method="post"
+              class="bg-black border border-zinc-800 rounded-sm py-8 px-6 lg:px-8 shadow-lg">
+            {% csrf_token %}
+
+            <h1 class="text-2xl font-mono mb-6 text-center">Daftar Sekarang</h1>
+
+            {# Tampilkan error messages dari view                              #}
+            {# errors: List error dari validasi di register() view            #}
+            {% if errors %}
+                <div class="mb-4 text-sm text-red-400">
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {# Tampilkan success messages (flash messages)                      #}
+            {# messages: Flash messages dari Django messages framework         #}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mb-4 text-sm text-green-400">
+                        <p>{{ message }}</p>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {# Form fields untuk registrasi                                     #}
+            <div class="space-y-6">
+                {# Field Nama (akan jadi username di database)                  #}
+                {# name="nama": Akan diambil di view dengan request.POST.get('nama') #}
+                {# required: HTML5 validation (wajib diisi)                    #}
+                <div>
+                    <label for="nama" class="block text-sm font-medium mb-2">Nama</label>
+                    <input type="text"
+                           id="nama"
+                           name="nama"
+                           class="form-input"
+                           placeholder="Your name"
+                           required>
+                </div>
+
+                {# Field Email                                                   #}
+                {# type="email": HTML5 validation untuk format email           #}
+                <div>
+                    <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           class="form-input"
+                           placeholder="Your email"
+                           required>
+                </div>
+
+                {# Field Password                                                #}
+                {# type="password": Menyembunyikan input                        #}
+                <div>
+                    <label for="password" class="block text-sm font-medium mb-2">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           class="form-input"
+                           placeholder="Your password"
+                           required>
+                </div>
+
+                {# Field Confirm Password                                        #}
+                {# Untuk memastikan user tidak salah ketik password            #}
+                <div>
+                    <label for="confirm_password" class="block text-sm font-medium mb-2">Confirm Password</label>
+                    <input type="password"
+                           id="confirm_password"
+                           name="confirm_password"
+                           class="form-input"
+                           placeholder="Confirm your password"
+                           required>
+                </div>
+
+                {# Submit button                                                 #}
+                <button type="submit" class="btn-primary w-full">
+                    Daftar
+                </button>
+            </div>
+
+            {# Link ke halaman login                                            #}
+            <p class="mt-6 text-center text-sm text-gray-400">
+                Sudah punya akun? 
+                <a href="{% url 'login' %}" class="text-gray-300 hover:text-gray-100 underline">
+                    Login di sini
+                </a>
+            </p>
+        </form>
+    </div>
+
+</body>
+</html>
+

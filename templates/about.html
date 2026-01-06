@@ -1,0 +1,69 @@
+{# =========================================================================== #}
+{# ABOUT.HTML - ABOUT SECTION                                                  #}
+{# =========================================================================== #}
+{# Template untuk About Section (tentang saya)                                 #}
+{# Include di: index.html (conditional: {% if sections.about_me %})            #}
+{#                                                                             #}
+{# Section ini menampilkan:                                                    #}
+{# - Avatar/Foto profil (jika ada)                                            #}
+{# - Deskripsi tentang saya                                                    #}
+{#                                                                             #}
+{# Data dari context:                                                          #}
+{# - about: About model (about text, avatar image)                            #}
+{#                                                                             #}
+{# id="about": ID untuk anchor link dari sidebar navigation                     #}
+{# =========================================================================== #}
+
+{# About Section: Section dengan padding vertical besar                        #}
+{# id="about": Anchor untuk navigation (sidebar link ke #about)               #}
+<section id="about" class="py-24 px-6 lg:px-16 bg-black">
+    {# Container: Max width untuk content, centered                             #}
+    <div class="max-w-6xl mx-auto">
+        {# Section Heading: "About Me"                                          #}
+        {# class="section-heading": Styling untuk section heading (dari style.css) #}
+        <h2 class="section-heading">About Me</h2>
+        
+        {# Content Grid: 2 kolom di desktop (avatar + text)                     #}
+        {# md:grid-cols-10: Grid 10 kolom di desktop                           #}
+        <div class="grid md:grid-cols-10 gap-8 md:gap-12 mt-12">
+            {# Avatar Column: Kolom untuk foto profil                           #}
+            {# md:col-span-2: 2 kolom dari 10 (20% width)                       #}
+            <div class="md:col-span-2">
+                {# Avatar Container: Circular image container                   #}
+                {# rounded-full: Border radius full (circle)                    #}
+                {# aspect-square: Maintain square aspect ratio                  #}
+                <div
+                    class="profile-image-container aspect-square w-full max-w-md mx-auto md:mx-0 rounded-full border border-zinc-700 overflow-hidden">
+                    <div class="w-full h-full">
+                        {# Conditional: Tampilkan avatar jika ada, jika tidak tampilkan placeholder icon #}
+                        {% if about.avatar %}
+                            {# Avatar Image: Foto profil dari About model       #}
+                            {# {{about.avatar.url}}: URL ke image file         #}
+                            {# loading="lazy": Lazy loading untuk performance    #}
+                            <img src="{{about.avatar.url}}" loading="lazy" alt="Mohin Uddin" class="w-full h-full object-cover">
+                        {% else %}
+                            {# Placeholder: User icon jika tidak ada avatar    #}
+                            <div class="w-full h-full flex items-center justify-center">
+                                {# User icon SVG: Placeholder icon              #}
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-1/2 h-1/2 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            {# About Text Column: Kolom untuk deskripsi                         #}
+            {# md:col-span-7: 7 kolom dari 10 (70% width)                       #}
+            {# fade-in: Fade in animation dengan delay                          #}
+            <div class="md:col-span-7 space-y-6 fade-in" style="animation-delay: 0.3s;">
+                {# About Text: Paragraf deskripsi tentang saya                  #}
+                {# {{about.about|safe}}: About text dari About model           #}
+                {# |safe: Django filter untuk render HTML tanpa escape          #}
+                {# leading-relaxed: Line height untuk readability               #}
+                <p class="text-gray-300 text-base md:text-lg leading-relaxed">
+                    {{about.about|safe}}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
