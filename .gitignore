@@ -3,3 +3,8 @@ node_modules/
 media/
 .env
 __pycache__/
+*.pyc
+db.sqlite3
+venv/
+.env/
+staticfiles/

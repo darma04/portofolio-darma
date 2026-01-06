@@ -39,7 +39,7 @@ DEBUG = os.getenv('DEBUG', 'True').lower() in ['1', 'true', 'yes']
 # ALLOWED_HOSTS: List domain yang diizinkan mengakses website
 # Di production, isi dengan domain website (contoh: ['example.com', 'www.example.com'])
 # Di development, gunakan '127.0.0.1' dan 'localhost'
-ALLOWED_HOSTS = ['.onrender.com']
+ALLOWED_HOSTS = ['portofolio-darma.onrender.com']
 
 # CSRF_TRUSTED_ORIGINS: List origin yang diizinkan untuk CSRF
 # Di production, isi dengan domain website (contoh: ['https://example.com'])
